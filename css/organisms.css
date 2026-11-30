@@ -1,0 +1,33 @@
+.precios, .tarjeta-dia, .formulario__datos {
+  background: var(--color-superficie);
+  border: 3px solid var(--color-dorado);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: var(--espacio-m);
+}
+
+.precios { width: 100%; max-width: 480px; margin: 0 auto; }
+.precios__item { display: flex; justify-content: space-between; gap: var(--espacio-m); padding: var(--espacio-xs) 0; }
+
+.agenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--espacio-m);
+}
+
+.agenda > .aviso { grid-column: 1 / -1; }
+
+.tarjeta-dia { align-self: start; }
+.tarjeta-dia__titulo {
+  background: var(--color-primario);
+  border-radius: var(--radio-pildora);
+  padding: var(--espacio-xs) var(--espacio-m);
+  margin-bottom: var(--espacio-s);
+}
+
+.formulario { display: grid; gap: var(--espacio-m); justify-items: center; }
+.formulario__datos { width: 100%; display: grid; gap: var(--espacio-m); }
+.formulario__resumen { text-align: center; color: var(--color-suave); }
+.formulario__campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espacio-m); }
+.formulario__error { color: var(--color-error); text-align: center; }
+.formulario__error:empty { display: none; }

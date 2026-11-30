@@ -1,0 +1,22 @@
+:root {
+  --color-fondo: #faecfb;
+  --color-superficie: #ffffff;
+  --color-primario: #ba85b7;
+  --color-primario-oscuro: #80507d;
+  --color-dorado: #d4bc72;
+  --color-texto: #1a1a1a;
+  --color-suave: #6f636f;
+  --color-error: #b3261e;
+
+  --fuente-titulo: "Life Savers", Georgia, serif;
+  --fuente-texto: "Quicksand", system-ui, sans-serif;
+
+  --espacio-xs: 0.25rem;
+  --espacio-s: 0.5rem;
+  --espacio-m: 1rem;
+  --espacio-l: 1.5rem;
+
+  --radio: 1rem;
+  --radio-pildora: 999px;
+  --sombra: 0 4px 16px rgba(110, 60, 110, 0.12);
+}

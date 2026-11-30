@@ -1,0 +1,19 @@
+.plantilla { min-height: 100vh; display: flex; flex-direction: column; }
+
+.plantilla__cabecera,
+.plantilla__contenido {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--espacio-l) var(--espacio-m);
+}
+
+.plantilla__cabecera { display: grid; gap: var(--espacio-l); }
+.plantilla__contenido { flex: 1; }
+
+.plantilla__pie {
+  background: var(--color-primario);
+  text-align: center;
+  padding: var(--espacio-l);
+  font-weight: 700;
+}

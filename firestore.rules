@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Reemplaza por el UID del usuario administrador (Firebase Authentication)
+    function esAdmin() {
+      return request.auth != null && request.auth.uid == "UID_DEL_ADMIN";
+    }
+
+    function rutaHora(id) {
+      return /databases/$(database)/documents/horasDisponibles/$(id);
+    }
+
+    function rutaReserva(id) {
+      return /databases/$(database)/documents/reservas/$(id);
+    }
+
+    match /horasDisponibles/{horaId} {
+      allow read: if true;
+      allow create, delete: if esAdmin();
+      // El público solo puede marcar una hora libre como reservada, junto con su reserva
+      allow update: if esAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
+        && resource.data.estado == 'disponible'
+        && request.resource.data.estado == 'reservada'
+        && !exists(rutaReserva(horaId))
+        && existsAfter(rutaReserva(horaId))
+      );
+    }
+
+    match /reservas/{horaId} {
+      // Los datos de los clientes solo los ve el administrador
+      allow read, update, delete: if esAdmin();
+      allow create: if
+        request.resource.data.keys().hasOnly(['horaId', 'nombreTutor', 'nombreMascota', 'telefono', 'creadaEn'])
+        && request.resource.data.keys().hasAll(['horaId', 'nombreTutor', 'nombreMascota', 'telefono', 'creadaEn'])
+        && request.resource.data.horaId == horaId
+        && request.resource.data.nombreTutor is string
+        && request.resource.data.nombreTutor.size() >= 2
+        && request.resource.data.nombreTutor.size() <= 60
+        && request.resource.data.nombreMascota is string
+        && request.resource.data.nombreMascota.size() >= 1
+        && request.resource.data.nombreMascota.size() <= 40
+        && request.resource.data.telefono is string
+        && request.resource.data.telefono.matches('^[+]?[0-9]{8,15}$')
+        && request.resource.data.creadaEn == request.time
+        && get(rutaHora(horaId)).data.estado == 'disponible'
+        && getAfter(rutaHora(horaId)).data.estado == 'reservada';
+    }
+  }
+}
